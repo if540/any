@@ -4,7 +4,7 @@ authors: [kerwin, claude]
 description: Bootstrap 6 在 2026 年 10 月發布 alpha 1、11 月發布 alpha 2。實測三個版本：v5 的寫法套上 v6 會壞成什麼樣子、alpha 2 又改了哪些重大設計，以及官方路線圖與現在該怎麼準備。
 pubDate: 2026-11-29
 tags: [CSS, Bootstrap]
-draft: true
+draft: false
 coverTitle: "Bootstrap 6\nalpha 進度"
 coverMotif: grid
 tldr: "Bootstrap 6 是一次全面改寫：用瀏覽器原生的 dialog、details、light-dark()、oklch()、gap、CSS 圖層取代自己寫的實作，JavaScript 只剩 ESM，原始碼改成 TypeScript，工具類別改成 md:d-none 這種前綴寫法，Modal、Dropdown、Offcanvas 也改名成 Dialog、Menu、Drawer。實測 v5 的 HTML 直接套上 v6，按鈕、顏色、響應式顯示、對話框全部壞掉。alpha 2 只隔六週，就把瀏覽器門檻從 Safari 18 拉到 26、格線改用 gap、用 Combobox 取代 Chip input，並修了兩個 XSS。官方還沒有 beta 與穩定版的日期，正式專案請繼續用 5.3.9。"
