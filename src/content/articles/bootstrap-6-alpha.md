@@ -66,7 +66,40 @@ v6 的核心思路，是把過去 Bootstrap 自己用 CSS 技巧或 JavaScript �
 | 測試 | Karma | Vitest 在真實的 Chromium 裡跑 |
 | jQuery | 可選擇性整合 | 完全移除 |
 
-alpha 1 的發布文章還提到，v6 把自己定位成「給人和 AI agent 用的設計系統」，文件提供 `llms.txt`、`llms-full.txt` 和 `skills/` 目錄，讓 AI 工具能讀到 v6 的正確寫法。
+### 給 AI 工具用的設計
+
+alpha 1 的發布文章說，v6 要做「給任何人用的設計系統，不論是人還是 AI」。這不是在框架裡加 AI 功能（v6 沒有 AI 元件，也不會呼叫任何 AI 服務），而是**讓 AI 寫程式工具能寫出正確的 v6 寫法**。
+
+這很實際：v6 幾乎所有類別都改名了，而 AI 工具學過的大多是 v5 的寫法，不給它新資料，它很容易寫出 `.btn-primary`、`.d-md-block` 這種在 v6 會壞掉的程式。
+
+官方準備了三樣東西：
+
+| 項目 | 內容 |
+| --- | --- |
+| [`llms.txt`](https://getbootstrap.com/llms.txt) | 文件的目錄，每一頁的連結加一句說明，讓 AI 先找到該讀哪一頁 |
+| [`llms-full.txt`](https://getbootstrap.com/llms-full.txt) | 整套文件合併成一個檔，一次全部讀進去 |
+| Agent Skills | repo 的 `skills/` 目錄，共 11 個 `SKILL.md`，每個是一項任務的步驟說明 |
+
+`llms.txt` 是一個社群提出的慣例：在網站根目錄放一個給 AI 讀的 Markdown 檔。Skills 則是給 AI 寫程式工具的「任務說明書」，每個 `SKILL.md` 開頭寫明什麼時候適用，AI 遇到相符的任務就照著做。
+
+| 分類 | Skills |
+| --- | --- |
+| 遷移 | `bootstrap-v5-v6-migration`、`bootstrap-v4-v6-migration` |
+| 安裝與建置 | `bootstrap-v6-install`、`bootstrap-npm`、`bootstrap-vite`、`bootstrap-webpack`、`bootstrap-parcel` |
+| 擴充元件 | `bootstrap-component`（CSS 與 HTML）、`bootstrap-component-js`（TypeScript、Floating UI） |
+| 客製化 | `bootstrap-color-system`、`bootstrap-utility-api` |
+
+一次安裝全部的 skills：
+
+```shell
+npx skills add twbs/bootstrap
+```
+
+不想裝的話，也可以直接把對應的 `SKILL.md` 網址給 AI 工具，再描述要做的事。
+
+對現有專案最有用的是 `bootstrap-v5-v6-migration`。不過官方也提醒：**AI 改完的東西，一定要對照文件檢查**。下一節的截圖，就是 v5 寫法沒改乾淨時會出現的樣子，可以拿來當驗收清單。
+
+官方文件沒有提供 MCP 伺服器，也沒有說 v6 本身是不是用 AI 開發的。這次也沒有實際安裝或試用這些 skills。
 
 ## 寫法幾乎全改：v5 的 HTML 直接套 v6 會怎樣
 
@@ -225,7 +258,9 @@ import { Dialog, Tooltip } from 'bootstrap' // 打包工具會剔除沒用到的
 | beta 之前 | 「還可能有重大改變」 |
 | v5.4.0 | 會「盡快」發布，之後才會公布 v5 的停止維護日期 |
 | v5 | 版本支援表標示為「Active LTS」，持續維護中 |
-| v7 | 會比以往的大版本更快推出，用來加入 CSS Anchor Positioning 等功能 |
+| v7 | 會比以往的大版本更快推出 |
+
+v7 目前只有方向，沒有路線圖。alpha 1 的文章提到，有些想用的 CSS 功能 Safari 還不支援，例如讓提示框、選單直接貼著按鈕定位的 Anchor Positioning，所以等瀏覽器跟上，就在 v7 導入，而不是像過去那樣隔好幾年才出下一個大版本。
 
 官方的版本支援表把 v6 和 v5.4.0 都標成「待定」，並註明「日期可能有很大的變動」。
 
@@ -269,10 +304,11 @@ import { Dialog, Tooltip } from 'bootstrap' // 打包工具會剔除沒用到的
 - Sass 編譯與自訂主題
 - Combobox、Datepicker 等新元件的實際操作
 - 只匯入部分元件時的檔案大小
+- 官方 skills 的安裝與實際使用
 - 兩個 XSS 的觸發條件，以及 npm audit 沒有回報的原因
 
 ## 一句話複習
 
 Bootstrap 6 把大部分工作交給瀏覽器，代價是**寫法幾乎全改、瀏覽器門檻很高、而且還在變**。alpha 2 已經把門檻拉到 Safari 26，也證明了 beta 之前還會有大改動。正式專案留在 5.3.9，現在能做的是在 v5 上先拿掉 jQuery、改用 ES 模組與 `@use`。
 
-參考資料：[Bootstrap 6 Alpha](https://blog.getbootstrap.com/2026/10/08/bootstrap-6-alpha/)、[Bootstrap 6 Alpha 2](https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/)、[v6 遷移指南](https://getbootstrap.com/docs/6.0/guides/migration/)、[v6 安裝](https://getbootstrap.com/docs/6.0/getting-started/install/)、[Bootstrap 版本支援表](https://github.com/twbs/release)、[GitHub 討論：Bootstrap 6 什麼時候推出](https://github.com/orgs/twbs/discussions/41078)。
+參考資料：[Bootstrap 6 Alpha](https://blog.getbootstrap.com/2026/10/08/bootstrap-6-alpha/)、[Bootstrap 6 Alpha 2](https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/)、[v6 遷移指南](https://getbootstrap.com/docs/6.0/guides/migration/)、[v6 安裝](https://getbootstrap.com/docs/6.0/getting-started/install/)、[v6 文件：AI](https://getbootstrap.com/docs/6.0/getting-started/ai/)、[官方 skills 目錄](https://github.com/twbs/bootstrap/tree/main/skills)、[Bootstrap 版本支援表](https://github.com/twbs/release)、[GitHub 討論：Bootstrap 6 什麼時候推出](https://github.com/orgs/twbs/discussions/41078)。
