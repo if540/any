@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="t">
+  <title id="t">Bootstrap 6 的時間軸：已經發生的事與還沒有日期的階段</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fg"/></marker></defs>
+  <style>
+    .bg{fill:#fafaf7}.fg{fill:#111111}.stroke{stroke:#111111}.card{fill:#ffffff}
+    .ink{fill:#b8430a}.mut{fill:#5e5e5e}
+    .o{fill:#ff6b1a}.tag{fill:#111111}.tagtext{fill:#fafaf7}
+    text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+    .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#111111}.fg{fill:#fafaf7}.stroke{stroke:#fafaf7}.card{fill:#1b1b1b}
+      .ink{fill:#ff6b1a}.mut{fill:#a8a8a8}
+      .tag{fill:#fafaf7}.tagtext{fill:#111111}
+    }
+  </style>
+  <rect width="720" height="400" class="bg"/>
+  <text x="20" y="32" font-size="15" font-weight="700" class="fg">已發生</text>
+  <text x="470" y="32" font-size="15" font-weight="700" class="fg">還沒有日期</text>
+  <path d="M30 110H450" class="stroke" stroke-width="3" fill="none"/>
+  <path d="M450 110H700" class="stroke" stroke-width="3" stroke-dasharray="8 6" fill="none" marker-end="url(#arrow)"/>
+
+  <circle cx="70" cy="110" r="9" class="tag"/>
+  <text x="70" y="84" font-size="13" text-anchor="middle" class="mut">2024-12</text>
+  <rect x="20" y="132" width="110" height="88" class="card stroke" stroke-width="2.5"/>
+  <text x="32" y="156" font-size="13" font-weight="700" class="fg">維護者：</text>
+  <text x="32" y="176" font-size="12" class="fg">v6 還沒開始，</text>
+  <text x="32" y="196" font-size="12" class="fg">不會很快推出</text>
+
+  <circle cx="200" cy="110" r="11" class="o"/>
+  <text x="200" y="84" font-size="13" text-anchor="middle" class="mut">2026-10-08</text>
+  <rect x="148" y="140" width="110" height="88" class="o"/>
+  <rect x="140" y="132" width="110" height="88" class="card stroke" stroke-width="3"/>
+  <text x="152" y="156" font-size="14" font-weight="700" class="fg">alpha 1</text>
+  <text x="152" y="178" font-size="12" class="fg">全面改寫</text>
+  <text x="152" y="198" font-size="12" class="fg">Safari 18 以上</text>
+
+  <circle cx="310" cy="110" r="9" class="tag"/>
+  <text x="310" y="64" font-size="13" text-anchor="middle" class="mut">2026-11-11</text>
+  <rect x="262" y="132" width="96" height="88" class="card stroke" stroke-width="2.5"/>
+  <text x="274" y="156" font-size="14" font-weight="700" class="fg">5.3.9</text>
+  <text x="274" y="178" font-size="12" class="fg">v5 仍在</text>
+  <text x="274" y="198" font-size="12" class="fg">發布修正</text>
+
+  <circle cx="410" cy="110" r="11" class="o"/>
+  <text x="410" y="84" font-size="13" text-anchor="middle" class="mut">2026-11-23</text>
+  <rect x="378" y="140" width="110" height="88" class="o"/>
+  <rect x="370" y="132" width="110" height="88" class="card stroke" stroke-width="3"/>
+  <text x="382" y="156" font-size="14" font-weight="700" class="fg">alpha 2</text>
+  <text x="382" y="178" font-size="12" class="fg">修 2 個 XSS</text>
+  <text x="382" y="198" font-size="12" class="fg">Safari 26 以上</text>
+
+  <rect x="500" y="132" width="200" height="140" class="card stroke" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="514" y="158" font-size="13" class="fg">更多 alpha</text>
+  <text x="514" y="182" font-size="13" class="fg">→ beta → RC → 穩定版</text>
+  <text x="514" y="210" font-size="13" class="fg">v5.4.0：「盡快」</text>
+  <text x="514" y="234" font-size="13" class="fg">v5 停止維護：未公布</text>
+  <text x="514" y="258" font-size="13" class="fg">v7：比以往更快來</text>
+
+  <rect x="20" y="300" width="680" height="84" class="tag"/>
+  <text x="40" y="330" font-size="15" font-weight="700" class="tagtext">alpha 的意思：官方明說「beta 之前還可能有重大改變」</text>
+  <text x="40" y="356" font-size="13" class="tagtext">alpha 1 到 alpha 2 只隔六週，就改了格線、拿掉一個元件、把瀏覽器門檻往上拉</text>
+</svg>
