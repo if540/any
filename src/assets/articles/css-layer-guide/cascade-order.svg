@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="t">
+  <title id="t">CSS 圖層的優先順序：一般宣告是後面的圖層贏，加了 !important 順序反過來</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fg"/></marker></defs>
+  <style>
+    .bg{fill:#fafaf7}.fg{fill:#111111}.stroke{stroke:#111111}.card{fill:#ffffff}
+    .ink{fill:#b8430a}.mut{fill:#5e5e5e}
+    .o{fill:#ff6b1a}.tag{fill:#111111}.tagtext{fill:#fafaf7}
+    text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+    .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#111111}.fg{fill:#fafaf7}.stroke{stroke:#fafaf7}.card{fill:#1b1b1b}
+      .ink{fill:#ff6b1a}.mut{fill:#a8a8a8}
+      .tag{fill:#fafaf7}.tagtext{fill:#111111}
+    }
+  </style>
+  <rect width="720" height="470" class="bg"/>
+  <text x="20" y="34" font-size="16" font-weight="700" class="fg">@layer reset, base, components, utilities;</text>
+  <text x="20" y="74" font-size="15" font-weight="700" class="fg">一般宣告</text>
+  <text x="390" y="74" font-size="15" font-weight="700" class="fg">加了 !important</text>
+  <rect x="60" y="90" width="250" height="40" class="card stroke" stroke-width="2"/>
+  <text x="185.0" y="115" font-size="14" text-anchor="middle" class="fg mono">style="…"（行內）</text>
+  <rect x="60" y="140" width="250" height="40" class="o"/>
+  <text x="185.0" y="165" font-size="14" font-weight="700" text-anchor="middle" class="mono" fill="#111111">沒有圖層的樣式</text>
+  <rect x="60" y="190" width="250" height="40" class="tag"/>
+  <text x="185.0" y="215" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">utilities</text>
+  <rect x="60" y="240" width="250" height="40" class="tag"/>
+  <text x="185.0" y="265" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">components</text>
+  <rect x="60" y="290" width="250" height="40" class="tag"/>
+  <text x="185.0" y="315" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">base</text>
+  <rect x="60" y="340" width="250" height="40" class="tag"/>
+  <text x="185.0" y="365" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">reset</text>
+  <rect x="430" y="90" width="250" height="40" class="card stroke" stroke-width="2"/>
+  <text x="555.0" y="115" font-size="14" text-anchor="middle" class="fg mono">style="… !important"</text>
+  <rect x="430" y="140" width="250" height="40" class="tag"/>
+  <text x="555.0" y="165" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">reset !important</text>
+  <rect x="430" y="190" width="250" height="40" class="tag"/>
+  <text x="555.0" y="215" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">base !important</text>
+  <rect x="430" y="240" width="250" height="40" class="tag"/>
+  <text x="555.0" y="265" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">components !important</text>
+  <rect x="430" y="290" width="250" height="40" class="tag"/>
+  <text x="555.0" y="315" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">utilities !important</text>
+  <rect x="430" y="340" width="250" height="40" class="o"/>
+  <text x="555.0" y="365" font-size="14" font-weight="700" text-anchor="middle" class="mono" fill="#111111">沒有圖層 !important</text>
+  <line x1="36" y1="380" x2="36" y2="96" class="stroke" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="28" y="240" font-size="12" class="mut" text-anchor="middle" transform="rotate(-90 28 240)">越上面越優先</text>
+  <line x1="406" y1="380" x2="406" y2="96" class="stroke" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="398" y="240" font-size="12" class="mut" text-anchor="middle" transform="rotate(-90 398 240)">越上面越優先</text>
+  <rect x="20" y="398" width="680" height="60" class="card stroke" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="40" y="424" font-size="14" class="fg"><tspan font-weight="700">右欄整欄都比左欄優先</tspan>；同一個圖層裡，才比選擇器權重和先後</text>
+  <text x="40" y="446" font-size="13" class="mut">橘色是「沒有圖層的樣式」：一般宣告時最強，加了 !important 反而最弱</text>
+</svg>

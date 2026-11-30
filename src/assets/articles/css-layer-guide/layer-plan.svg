@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="t">
+  <title id="t">專案的圖層規劃：先宣告順序，第三方 CSS 用 @import 包進 vendor 圖層</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fg"/></marker></defs>
+  <style>
+    .bg{fill:#fafaf7}.fg{fill:#111111}.stroke{stroke:#111111}.card{fill:#ffffff}
+    .ink{fill:#b8430a}.mut{fill:#5e5e5e}
+    .o{fill:#ff6b1a}.tag{fill:#111111}.tagtext{fill:#fafaf7}
+    text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+    .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#111111}.fg{fill:#fafaf7}.stroke{stroke:#fafaf7}.card{fill:#1b1b1b}
+      .ink{fill:#ff6b1a}.mut{fill:#a8a8a8}
+      .tag{fill:#fafaf7}.tagtext{fill:#111111}
+    }
+  </style>
+  <rect width="720" height="420" class="bg"/>
+  <text x="20" y="34" font-size="16" font-weight="700" class="fg">styles.css 的第一行</text>
+  <rect x="20" y="48" width="680" height="40" class="card stroke" stroke-width="2"/>
+  <text x="36" y="73" font-size="14" class="fg mono">@layer reset, base, vendor, components, utilities;</text>
+  <rect x="60" y="110" width="170" height="40" class="tag"/>
+  <text x="145.0" y="135" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">utilities</text>
+  <text x="250" y="135" font-size="13" class="fg">.mt-3、.hidden：一定要贏的單一用途類別</text>
+  <rect x="60" y="160" width="170" height="40" class="tag"/>
+  <text x="145.0" y="185" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">components</text>
+  <text x="250" y="185" font-size="13" class="fg">.card、.btn：自己的元件</text>
+  <rect x="60" y="260" width="170" height="40" class="tag"/>
+  <text x="145.0" y="285" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">base</text>
+  <text x="250" y="285" font-size="13" class="fg">body、a、h1：全站的元素預設樣式</text>
+  <rect x="60" y="210" width="170" height="40" class="o"/>
+  <text x="145.0" y="235" font-size="14" font-weight="700" text-anchor="middle" class="mono" fill="#111111">vendor</text>
+  <text x="250" y="235" font-size="13" class="fg mono">@import url("lib.css") layer(vendor)</text>
+  <rect x="60" y="310" width="170" height="40" class="tag"/>
+  <text x="145.0" y="335" font-size="14" font-weight="700" text-anchor="middle" class="tagtext mono">reset</text>
+  <text x="250" y="335" font-size="13" class="fg">normalize、box-sizing</text>
+  <line x1="36" y1="350" x2="36" y2="116" class="stroke" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="28" y="235" font-size="12" class="mut" text-anchor="middle" transform="rotate(-90 28 235)">越上面越優先</text>
+  <rect x="20" y="364" width="680" height="44" class="card stroke" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="40" y="391" font-size="14" class="fg"><tspan font-weight="700">每一行 CSS 都要放進圖層</tspan>：沒包進圖層的樣式，會蓋過上面全部</text>
+</svg>
