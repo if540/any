@@ -4,7 +4,7 @@ authors: [kerwin, claude]
 description: 覆寫第三方樣式時不用再拼選擇器權重或 !important。實測整理 @layer 的優先順序規則、!important 反轉、第三方 CSS 怎麼包進圖層，以及搭配 Bootstrap 6、Tailwind v4 的寫法與陷阱。
 pubDate: 2026-11-30
 tags: [CSS]
-draft: true
+draft: false
 coverTitle: "CSS @layer\n實用指南"
 coverMotif: stack
 tldr: "@layer 把 CSS 分成幾個有先後的圖層，後面的圖層一定贏，不管選擇器權重多高。實務上在樣式表第一行寫好順序（例如 @layer reset, base, vendor, components, utilities;），第三方 CSS 用 @import url() layer(vendor) 包進去，自己的元件用簡單的類別就能蓋過它。三個最容易踩的坑：沒放進圖層的樣式會蓋過所有圖層；圖層順序由第一次出現決定，之後再宣告不會改變；加了 !important 時順序反過來。Bootstrap 6 和 Tailwind v4 都已經用圖層，覆寫時要放進對的圖層。"
@@ -212,7 +212,7 @@ faq:
 | Tailwind CSS 4.3.5 | `theme, base, components, utilities` |
 | Bootstrap 6.0.0-alpha.2 | `colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities` |
 
-以上是直接讀兩個套件發布的 CSS 檔得到的。Bootstrap 6 有一個空的 `custom` 層，位置在 `components` 和工具類別之間；我在官方文件裡沒有找到這一層的說明，以下是實測行為。
+以上是直接讀兩個套件發布的 CSS 檔得到的。Bootstrap 6 的順序宣告寫在 `scss/_root.scss`，其中 `custom` 是一個**刻意留空的圖層**：Bootstrap 自己沒有放任何樣式進去，位置在 `components` 和工具類別之間。官方文件目前沒有說明這一層，以下是實測行為。
 
 在 Bootstrap 6 頁面上，對 `<div class="card p-3">` 寫不同的覆寫：
 
@@ -226,6 +226,16 @@ faq:
 第二列是最常見的陷阱：照以前的習慣寫一段沒有圖層的 CSS，結果 HTML 上的工具類別全部失效。第四列也一樣：新取名的圖層會排在最後面，同樣會蓋過工具類別。
 
 如果你希望「我的元件樣式 < HTML 上的工具類別」，就要放進 `custom` 這類框架預留的位置，或在框架的順序宣告裡安插自己的圖層。
+
+`custom` 原本打算怎麼用？Bootstrap 維護者 julien-deramond 在他個人的測試 repo 裡寫過一句：「root tokens unlayered, component tokens in `custom`, utilities last」，也就是**在 `custom` 層覆寫元件的 CSS 變數**。這不是官方文件，beta 之前也可能調整，但寫法比直接改屬性更乾淨：
+
+```css
+@layer custom {
+  .card { --bs-card-spacer-x: 40px; }
+}
+```
+
+實測 `.card-body` 的左右內距從 20px 變成 40px，而加了 `.px-2` 的那張卡片仍然是 6px，工具類別照樣生效。
 
 ### Bootstrap 6 的 `!important` 少了很多
 
@@ -260,7 +270,7 @@ v5 的工具類別幾乎都加 `!important` 才能保證贏；v6 把工具類別
 ## 這次實測了什麼
 
 - Chromium 153：上面優先順序表的每一列、順序由第一次出現決定、拆成多個 `<style>` 的情況、`revert-layer`、`@media` 裡的圖層、`@import … layer()` 與寫錯位置被忽略的情況
-- Bootstrap 5.3.9 包進圖層前後、Bootstrap 6.0.0-alpha.2 搭配四種覆寫寫法
+- Bootstrap 5.3.9 包進圖層前後、Bootstrap 6.0.0-alpha.2 搭配四種覆寫寫法，以及在 `custom` 層覆寫元件 CSS 變數
 - 直接讀 Tailwind CSS 4.3.5 與 Bootstrap 6.0.0-alpha.2 發布的 CSS，確認圖層順序與 `!important` 數量
 
 沒有測的：
@@ -273,4 +283,4 @@ v5 的工具類別幾乎都加 `!important` 才能保證贏；v6 把工具類別
 
 `@layer` 讓你決定「哪一層的樣式比較重要」，而不是比誰的選擇器寫得長：**後面的圖層一定贏、沒有圖層的樣式最強、`!important` 順序反過來**。第一行寫好順序、每一行 CSS 都放進圖層、第三方 CSS 用 `@import … layer()` 包起來，選擇器權重大戰就結束了。
 
-參考資料：[MDN：@layer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40layer)、[MDN：Cascade layers 教學](https://developer.mozilla.org/docs/Learn_web_development/Core/Styling_basics/Cascade_layers)、[Can I use：CSS Cascade Layers](https://caniuse.com/css-cascade-layers)、[Chrome for Developers：Cascade layers are coming to your browser](https://developer.chrome.com/blog/cascade-layers)。延伸閱讀：[Bootstrap 6 進度整理](/any/articles/bootstrap-6-alpha/)。
+參考資料：[MDN：@layer](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/%40layer)、[MDN：Cascade layers 教學](https://developer.mozilla.org/docs/Learn_web_development/Core/Styling_basics/Cascade_layers)、[Can I use：CSS Cascade Layers](https://caniuse.com/css-cascade-layers)、[Chrome for Developers：Cascade layers are coming to your browser](https://developer.chrome.com/blog/cascade-layers)、[Bootstrap v6 Sass 文件](https://getbootstrap.com/docs/6.0/customize/sass/)、[julien-deramond/bootstrap-test-playground #27](https://github.com/julien-deramond/bootstrap-test-playground/issues/27)。延伸閱讀：[Bootstrap 6 進度整理](/any/articles/bootstrap-6-alpha/)。
