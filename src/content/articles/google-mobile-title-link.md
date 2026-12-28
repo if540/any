@@ -238,7 +238,7 @@ Google 明確說明無法替個別網站手動修改標題連結，所以能做�
 
 ## 這次查證了什麼
 
-- 讀了 Google Search Central 的〈Visual Elements gallery〉、網站圖示、摘要、署名日期、子連結、BreadcrumbList 的說明文件，以及〈影響搜尋結果中的標題連結〉、〈向 Google 搜尋提供網站名稱〉，以及網站名稱推出和更新的三篇官方部落格文章。
+- 讀了 Google Search Central 的〈Visual Elements gallery〉、網站圖示、摘要、署名日期、子連結、BreadcrumbList 的說明文件、〈影響搜尋結果中的標題連結〉、〈向 Google 搜尋提供網站名稱〉，以及網站名稱推出和更新的三篇官方部落格文章。
 - 第三方資料只用來說明「兩種裝置確實可能不同」，並在文中標明來源與年份。
 
 沒有做的：
