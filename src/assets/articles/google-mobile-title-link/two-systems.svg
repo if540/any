@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" aria-labelledby="t">
+  <title id="t">Google 用兩套系統產生搜尋結果的網站名稱與標題連結，各自參考不同的來源</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fg"/></marker></defs>
+  <style>
+    .bg{fill:#fafaf7}.fg{fill:#111111}.stroke{stroke:#111111}.card{fill:#ffffff}
+    .ink{fill:#b8430a}.mut{fill:#5e5e5e}.mstroke{stroke:#5e5e5e}
+    .o{fill:#ff6b1a}.ostroke{stroke:#ff6b1a}.tag{fill:#111111}.tagtext{fill:#fafaf7}
+    text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+    .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#111111}.fg{fill:#fafaf7}.stroke{stroke:#fafaf7}.card{fill:#1b1b1b}
+      .ink{fill:#ff6b1a}.mut{fill:#a8a8a8}.mstroke{stroke:#a8a8a8}
+      .tag{fill:#fafaf7}.tagtext{fill:#111111}
+    }
+  </style>
+  <rect width="720" height="460" class="bg"/>
+  <rect x="20" y="20" width="330" height="250" class="card stroke" stroke-width="2"/>
+  <rect x="20" y="20" width="330" height="36" class="o"/>
+  <text x="36" y="44" font-size="15" font-weight="700" class="fg" fill="#111111">網站名稱系統（整個網站）</text>
+  <text x="36" y="82" font-size="13" class="fg">WebSite 結構化資料（最重要）</text>
+  <text x="36" y="106" font-size="13" class="fg mono">og:site_name</text>
+  <text x="36" y="130" font-size="13" class="fg">首頁的 &lt;title&gt;</text>
+  <text x="36" y="154" font-size="13" class="fg">首頁的標題元素</text>
+  <text x="36" y="178" font-size="13" class="fg">首頁其他文字</text>
+  <text x="36" y="202" font-size="13" class="fg">網路上對這個網站的稱呼</text>
+  <text x="36" y="226" font-size="13" class="mut">只看網域、子網域的首頁</text>
+  <rect x="370" y="20" width="330" height="250" class="card stroke" stroke-width="2"/>
+  <rect x="370" y="20" width="330" height="36" class="tag"/>
+  <text x="386" y="44" font-size="15" font-weight="700" class="tagtext">標題連結系統（每一頁）</text>
+  <text x="386" y="82" font-size="13" class="fg mono">&lt;title&gt;</text>
+  <text x="386" y="106" font-size="13" class="fg">頁面上的主要標題、&lt;h1&gt;</text>
+  <text x="386" y="130" font-size="13" class="fg mono">og:title</text>
+  <text x="386" y="154" font-size="13" class="fg">其他醒目的大字</text>
+  <text x="386" y="178" font-size="13" class="fg">頁面上的其他文字、連結文字</text>
+  <text x="386" y="202" font-size="13" class="fg">其他網頁連到這頁的文字</text>
+  <text x="386" y="226" font-size="13" class="fg">WebSite 結構化資料</text>
+  <rect x="20" y="300" width="680" height="140" class="card stroke" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <line x1="185" y1="274" x2="110" y2="322" class="stroke" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="535" y1="274" x2="330" y2="368" class="stroke" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="52" cy="338" r="10" class="o"/>
+  <text x="70" y="343" font-size="14" font-weight="700" class="fg">小島咖啡</text>
+  <text x="142" y="343" font-size="12" class="mut mono">islandcoffee.example</text>
+  <text x="40" y="384" font-size="17" class="ink">手沖咖啡豆、自家烘焙與咖啡課程</text>
+  <text x="40" y="422" font-size="12" class="mut">搜尋結果的一筆：上方是網站名稱，下方是標題連結；兩者重複時，標題連結可能省略網站名稱</text>
+</svg>

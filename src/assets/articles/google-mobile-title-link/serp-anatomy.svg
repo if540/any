@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="t">
+  <title id="t">同一個首頁在電腦版與手機版搜尋結果的示意：網站名稱在上方，標題連結可能省略網站名稱</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fg"/></marker></defs>
+  <style>
+    .bg{fill:#fafaf7}.fg{fill:#111111}.stroke{stroke:#111111}.card{fill:#ffffff}
+    .ink{fill:#b8430a}.mut{fill:#5e5e5e}.mstroke{stroke:#5e5e5e}
+    .o{fill:#ff6b1a}.ostroke{stroke:#ff6b1a}.tag{fill:#111111}.tagtext{fill:#fafaf7}
+    text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+    .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#111111}.fg{fill:#fafaf7}.stroke{stroke:#fafaf7}.card{fill:#1b1b1b}
+      .ink{fill:#ff6b1a}.mut{fill:#a8a8a8}.mstroke{stroke:#a8a8a8}
+      .tag{fill:#fafaf7}.tagtext{fill:#111111}
+    }
+  </style>
+  <rect width="720" height="470" class="bg"/>
+  <text x="20" y="32" font-size="15" font-weight="700" class="fg">電腦版</text>
+  <rect x="20" y="44" width="680" height="118" class="card stroke" stroke-width="2"/>
+  <circle cx="48" cy="74" r="12" class="o"/>
+  <text x="70" y="71" font-size="14" font-weight="700" class="fg">小島咖啡</text>
+  <text x="70" y="89" font-size="12" class="mut mono">https://islandcoffee.example</text>
+  <text x="36" y="120" font-size="18" class="ink">小島咖啡｜手沖咖啡豆、自家烘焙與咖啡課程</text>
+  <text x="36" y="148" font-size="12" class="mut">介紹文字……</text>
+  <text x="20" y="204" font-size="15" font-weight="700" class="fg">手機版</text>
+  <rect x="20" y="216" width="300" height="118" class="card stroke" stroke-width="2"/>
+  <circle cx="48" cy="246" r="12" class="o"/>
+  <text x="70" y="243" font-size="14" font-weight="700" class="fg">小島咖啡</text>
+  <text x="70" y="261" font-size="12" class="mut mono">https://islandcoffee.example</text>
+  <text x="36" y="292" font-size="18" class="ink">手沖咖啡豆、自家烘焙</text>
+  <text x="36" y="316" font-size="18" class="ink">與咖啡課程</text>
+  <line x1="340" y1="246" x2="390" y2="246" class="stroke" stroke-width="2" marker-start="url(#arrow)"/>
+  <text x="400" y="242" font-size="14" font-weight="700" class="fg">① 網站名稱</text>
+  <text x="400" y="262" font-size="12" class="mut">整個網站只有一個，和標題連結是兩套系統</text>
+  <line x1="340" y1="304" x2="390" y2="304" class="stroke" stroke-width="2" marker-start="url(#arrow)"/>
+  <text x="400" y="300" font-size="14" font-weight="700" class="fg">② 標題連結</text>
+  <text x="400" y="320" font-size="12" class="mut">每一頁一個，由 Google 自動產生</text>
+  <text x="400" y="340" font-size="12" class="mut">「小島咖啡｜」和上方重複，可能被省略</text>
+  <rect x="20" y="368" width="680" height="86" class="card stroke" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="40" y="394" font-size="14" class="fg"><tspan font-weight="700">原始碼：</tspan><tspan class="mono">&lt;title&gt;小島咖啡｜手沖咖啡豆、自家烘焙與咖啡課程&lt;/title&gt;</tspan></text>
+  <text x="40" y="418" font-size="13" class="mut">手機版還可能只顯示「小島咖啡」，或因螢幕寬度截斷成「……」</text>
+  <text x="40" y="440" font-size="12" class="mut">示意圖：虛構網站 islandcoffee.example，不是實際搜尋結果截圖</text>
+</svg>
