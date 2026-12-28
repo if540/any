@@ -148,6 +148,18 @@ Google 說明標題連結的產生「完全自動化」，同時參考頁面內�
 
 所以如果手機版顯示的標題不只是「少了網站名稱」，而是換成完全不同的文字，就要回頭檢查首頁的 title、`<h1>` 和 `og:title` 是否一致。
 
+### title、h1、og:title 的比重
+
+Google 沒有公布權重，只有 title 的使用率有官方數字：
+
+| 來源 | 比重 | 依據 |
+| --- | --- | --- |
+| `<title>` | 約 87% 直接採用 | Google 官方，2021 年 |
+| `<h1>` | title 被改寫時，約 3/4 改用 h1 | Wix、Semrush 統計，2021 年 |
+| `og:title` | 沒有公開數據 | 官方只列為來源之一 |
+
+Zyppy 分析約 8 萬個 title 也發現，讓 h1 和 title 一致，改寫機率會明顯下降。這些第三方數字大多來自 2021～2022 年，方法各不相同，只能看趨勢。**實務上的結論是三者寫成同一件事**：title 寫完整，h1 和 title 一致，og:title 和 h1 相同或接近。
+
 ## 原因三：依螢幕寬度截斷
 
 文件寫明 title 沒有長度限制，但標題連結會「視需要截斷，通常是為了符合裝置的寬度」。
@@ -250,4 +262,4 @@ Google 明確說明無法替個別網站手動修改標題連結，所以能做�
 
 搜尋結果每一筆有兩個名字：**上方的網站名稱是整個網站一個，下方的標題連結是每一頁一個，都由 Google 自動產生**。手機版搜尋網站名時標題少一段，最常見的原因是和上方的網站名稱重複而被省略，或是被螢幕寬度截斷。這無法手動指定，能做的是用 WebSite 結構化資料講清楚網站名稱，並讓 title、主要標題、`og:site_name` 一致。
 
-參考資料：[Google Search Central：Visual Elements gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery)、[網站圖示](https://developers.google.com/search/docs/appearance/favicon-in-search)、[摘要](https://developers.google.com/search/docs/appearance/snippet)、[署名日期](https://developers.google.com/search/docs/appearance/publication-dates)、[子連結](https://developers.google.com/search/docs/appearance/sitelinks)、[BreadcrumbList 結構化資料](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)、[Google Search Central：影響搜尋結果中的標題連結](https://developers.google.com/search/docs/appearance/title-link)、[Google Search Central：向 Google 搜尋提供網站名稱](https://developers.google.com/search/docs/appearance/site-names)、[Introducing site names on Google Search（2022）](https://developers.google.com/search/blog/2022/10/introducing-site-names-on-search)、[An update on site names（2023）](https://developers.google.com/search/blog/2023/07/sitenames)、[Site names now available for all languages（2023）](https://developers.google.com/search/blog/2023/09/site-names-global-rollout)、[Search Engine Journal：Google Replaces Title Tags With Site Names For Homepage Results](https://www.searchenginejournal.com/google-site-names/467892/)、[Wix：Why Google Rewrites So Many Title Tags](https://www.wix.com/seo/learn/resource/google-title-tag-rewrites)。延伸閱讀：[弱掃報告「偵測到 Google Sitemap」要修什麼？](/any/articles/sitemap-robots-disallow-noindex/)。
+參考資料：[Google Search Central：Visual Elements gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery)、[網站圖示](https://developers.google.com/search/docs/appearance/favicon-in-search)、[摘要](https://developers.google.com/search/docs/appearance/snippet)、[署名日期](https://developers.google.com/search/docs/appearance/publication-dates)、[子連結](https://developers.google.com/search/docs/appearance/sitelinks)、[BreadcrumbList 結構化資料](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)、[Google Search Central：影響搜尋結果中的標題連結](https://developers.google.com/search/docs/appearance/title-link)、[Google Search Central：向 Google 搜尋提供網站名稱](https://developers.google.com/search/docs/appearance/site-names)、[Introducing site names on Google Search（2022）](https://developers.google.com/search/blog/2022/10/introducing-site-names-on-search)、[An update on site names（2023）](https://developers.google.com/search/blog/2023/07/sitenames)、[Site names now available for all languages（2023）](https://developers.google.com/search/blog/2023/09/site-names-global-rollout)、[Search Engine Journal：Google Replaces Title Tags With Site Names For Homepage Results](https://www.searchenginejournal.com/google-site-names/467892/)、[Wix：Why Google Rewrites So Many Title Tags](https://www.wix.com/seo/learn/resource/google-title-tag-rewrites)、[More information on how Google generates titles（2021）](https://developers.google.com/search/blog/2021/09/more-info-about-titles)、[Search Engine Journal：Google Changes More Than 61 Percent Of Title Tags](https://www.searchenginejournal.com/google-changes-more-than-61-percent-of-title-tags/435618/)。延伸閱讀：[弱掃報告「偵測到 Google Sitemap」要修什麼？](/any/articles/sitemap-robots-disallow-noindex/)。
