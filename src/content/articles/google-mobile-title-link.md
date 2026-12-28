@@ -29,15 +29,75 @@ Google 把搜尋結果裡最常見的這種結果稱為「文字結果」（text
 
 ![一筆文字結果的完整結構示意圖，以虛構網站「小島咖啡」的手機版結果為例，共標出七個元素：① 網站圖示（favicon）；② 網站名稱，整個網站一個；③ 顯示網址，網域加上路徑階層（breadcrumb），例如 islandcoffee.example › beans；④ 更多選項，三個點的按鈕，打開「關於這個結果」；⑤ 標題連結，每一頁一個，可以點擊，例如「手沖咖啡豆｜每週新鮮烘焙」；⑥ 摘要，可能帶有日期，例如「2026年12月20日 — 本週烘焙的衣索比亞、哥倫比亞單品豆……」；⑦ 子連結（sitelinks），例如「咖啡課程」「門市資訊」「關於我們」，搜尋網站名時常見。下方說明：①～③ 合稱出處（attribution），告訴你這筆結果來自哪個網站；⑤ 標題連結和 ⑥ 摘要才是這一頁的內容；⑦ 子連結不一定出現。實際版面依裝置與搜尋字詞而不同。](../../assets/articles/google-mobile-title-link/result-anatomy.svg)
 
-| 元素 | 從哪裡來 | 網站端怎麼影響 |
-| --- | --- | --- |
-| ① 網站圖示 | 網站的 favicon | `<link rel="icon">`，官方建議至少 48px |
-| ② 網站名稱 | 網站名稱系統，整個網站一個 | 首頁的 WebSite 結構化資料 |
-| ③ 顯示網址 | 網域加上頁面在網站裡的位置 | BreadcrumbList 結構化資料 |
-| ④ 更多選項 | Google 提供 | 無 |
-| ⑤ 標題連結 | 標題連結系統，每一頁一個 | `<title>`、主要標題 |
-| ⑥ 摘要 | 主要取自頁面內容，也可能用 meta description | `<meta name="description">`、頁面內容 |
-| ⑦ 子連結 | Google 自動判斷 | 無法指定，清楚的網站結構有幫助 |
+### 每個元素對應網站的什麼設定
+
+| 元素 | 對應的設定 | 設在哪一頁 | 能不能控制 |
+| --- | --- | --- | --- |
+| ① 網站圖示 | `<link rel="icon">` | 首頁（網域、子網域層級） | 可以：正方形、Google 抓得到 |
+| ② 網站名稱 | WebSite 結構化資料，輔以 `og:site_name`、首頁 `<title>` | 首頁（網域、子網域層級） | 只能提供偏好 |
+| ③ 顯示網址 | 網址本身＋BreadcrumbList 結構化資料 | 每一頁 | 部分：路徑階層目前只在電腦版顯示 |
+| ④ 更多選項 | 無 | — | 不能，Google 提供 |
+| ⑤ 標題連結 | `<title>`，輔以 `<h1>`、`og:title` | 每一頁 | 只能提供偏好 |
+| ⑥ 摘要 | 頁面內容、`<meta name="description">`；`nosnippet`、`max-snippet`、`data-nosnippet` | 每一頁 | 只能提供偏好，可以禁止或限制長度 |
+| ⑥ 日期 | 頁面上看得到的日期＋`datePublished`、`dateModified` | 每一頁 | 只能提供偏好 |
+| ⑦ 子連結 | 無標記可設定，看網站連結結構 | 整個網站 | 不能指定，只能用 `noindex` 移除不想出現的頁面 |
+
+①② 只看首頁，而且都不支援子目錄：`example.com/shop/` 不能有自己的網站圖示和網站名稱。
+
+把這些設定放回 HTML 裡，對應關係是這樣：
+
+```html
+<!-- 首頁 https://islandcoffee.example/ 才需要 ①② -->
+<head>
+  <!-- ① 網站圖示：正方形，Google 建議大於 48×48px -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- ② 網站名稱：結構化資料最重要，og:site_name 輔助 -->
+  <meta property="og:site_name" content="小島咖啡">
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebSite",
+    "name": "小島咖啡", "url": "https://islandcoffee.example/" }
+  </script>
+</head>
+```
+
+```html
+<!-- 每一頁，例如 https://islandcoffee.example/beans/ -->
+<head>
+  <!-- ⑤ 標題連結 -->
+  <title>手沖咖啡豆｜每週新鮮烘焙 - 小島咖啡</title>
+  <meta property="og:title" content="手沖咖啡豆｜每週新鮮烘焙">
+
+  <!-- ⑥ 摘要：Google 可能採用，也可能改用頁面內容 -->
+  <meta name="description" content="本週烘焙的衣索比亞、哥倫比亞單品豆，附沖煮建議與風味說明。">
+
+  <!-- ③ 顯示網址的路徑階層；⑥ 日期 -->
+  <script type="application/ld+json">
+  [
+    { "@context": "https://schema.org", "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://islandcoffee.example/" },
+        { "@type": "ListItem", "position": 2, "name": "咖啡豆" }
+      ] },
+    { "@context": "https://schema.org", "@type": "Article",
+      "headline": "手沖咖啡豆｜每週新鮮烘焙",
+      "datePublished": "2026-12-20T09:00:00+08:00" }
+  ]
+  </script>
+</head>
+<body>
+  <h1>手沖咖啡豆｜每週新鮮烘焙</h1>     <!-- ⑤ 和 title 一致 -->
+  <p>發布：2026 年 12 月 20 日</p>     <!-- ⑥ 頁面上也要看得到日期 -->
+  <p data-nosnippet>滿千免運，限時活動</p>  <!-- ⑥ 這段不要出現在摘要 -->
+</body>
+```
+
+幾個容易誤會的地方：
+
+- **都只是「提供偏好」**：除了網站圖示，這些設定都不保證 Google 一定照用。
+- **日期要真實**：官方要求日期是頁面發布或更新的日期，不能填未來的日期，也不能填頁面裡提到的活動日期。
+- **子連結沒有任何標記可以開啟**：Google 分析網站的連結結構，認為有用才顯示。能做的是讓標題清楚、內部連結的文字簡短貼切。
+- **摘要的長度**：meta description 沒有長度限制，但摘要會依裝置寬度截斷，和標題連結一樣。
 
 官方也提醒，同一筆結果會因為裝置、搜尋字詞等因素而顯示得不一樣。這篇要談的是其中的 ② 和 ⑤。
 
@@ -178,7 +238,7 @@ Google 明確說明無法替個別網站手動修改標題連結，所以能做�
 
 ## 這次查證了什麼
 
-- 讀了 Google Search Central 的〈Visual Elements gallery〉、〈影響搜尋結果中的標題連結〉、〈向 Google 搜尋提供網站名稱〉，以及網站名稱推出和更新的三篇官方部落格文章。
+- 讀了 Google Search Central 的〈Visual Elements gallery〉、網站圖示、摘要、署名日期、子連結、BreadcrumbList 的說明文件，以及〈影響搜尋結果中的標題連結〉、〈向 Google 搜尋提供網站名稱〉，以及網站名稱推出和更新的三篇官方部落格文章。
 - 第三方資料只用來說明「兩種裝置確實可能不同」，並在文中標明來源與年份。
 
 沒有做的：
@@ -190,4 +250,4 @@ Google 明確說明無法替個別網站手動修改標題連結，所以能做�
 
 搜尋結果每一筆有兩個名字：**上方的網站名稱是整個網站一個，下方的標題連結是每一頁一個，都由 Google 自動產生**。手機版搜尋網站名時標題少一段，最常見的原因是和上方的網站名稱重複而被省略，或是被螢幕寬度截斷。這無法手動指定，能做的是用 WebSite 結構化資料講清楚網站名稱，並讓 title、主要標題、`og:site_name` 一致。
 
-參考資料：[Google Search Central：Visual Elements gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery)、[Google Search Central：影響搜尋結果中的標題連結](https://developers.google.com/search/docs/appearance/title-link)、[Google Search Central：向 Google 搜尋提供網站名稱](https://developers.google.com/search/docs/appearance/site-names)、[Introducing site names on Google Search（2022）](https://developers.google.com/search/blog/2022/10/introducing-site-names-on-search)、[An update on site names（2023）](https://developers.google.com/search/blog/2023/07/sitenames)、[Site names now available for all languages（2023）](https://developers.google.com/search/blog/2023/09/site-names-global-rollout)、[Search Engine Journal：Google Replaces Title Tags With Site Names For Homepage Results](https://www.searchenginejournal.com/google-site-names/467892/)、[Wix：Why Google Rewrites So Many Title Tags](https://www.wix.com/seo/learn/resource/google-title-tag-rewrites)。延伸閱讀：[弱掃報告「偵測到 Google Sitemap」要修什麼？](/any/articles/sitemap-robots-disallow-noindex/)。
+參考資料：[Google Search Central：Visual Elements gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery)、[網站圖示](https://developers.google.com/search/docs/appearance/favicon-in-search)、[摘要](https://developers.google.com/search/docs/appearance/snippet)、[署名日期](https://developers.google.com/search/docs/appearance/publication-dates)、[子連結](https://developers.google.com/search/docs/appearance/sitelinks)、[BreadcrumbList 結構化資料](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb)、[Google Search Central：影響搜尋結果中的標題連結](https://developers.google.com/search/docs/appearance/title-link)、[Google Search Central：向 Google 搜尋提供網站名稱](https://developers.google.com/search/docs/appearance/site-names)、[Introducing site names on Google Search（2022）](https://developers.google.com/search/blog/2022/10/introducing-site-names-on-search)、[An update on site names（2023）](https://developers.google.com/search/blog/2023/07/sitenames)、[Site names now available for all languages（2023）](https://developers.google.com/search/blog/2023/09/site-names-global-rollout)、[Search Engine Journal：Google Replaces Title Tags With Site Names For Homepage Results](https://www.searchenginejournal.com/google-site-names/467892/)、[Wix：Why Google Rewrites So Many Title Tags](https://www.wix.com/seo/learn/resource/google-title-tag-rewrites)。延伸閱讀：[弱掃報告「偵測到 Google Sitemap」要修什麼？](/any/articles/sitemap-robots-disallow-noindex/)。
