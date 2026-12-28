@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="t">
+  <title id="t">JSON-LD 寫在伺服器輸出的 HTML 裡，Googlebot 和不執行 JavaScript 的 AI 爬蟲都讀得到；用 JavaScript 插入的，只有會執行 JavaScript 的爬蟲讀得到</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fg"/></marker></defs>
+  <style>
+    .bg{fill:#fafaf7}.fg{fill:#111111}.stroke{stroke:#111111}.card{fill:#ffffff}
+    .ink{fill:#b8430a}.mut{fill:#5e5e5e}.mstroke{stroke:#5e5e5e}
+    .o{fill:#ff6b1a}.ostroke{stroke:#ff6b1a}.tag{fill:#111111}.tagtext{fill:#fafaf7}
+    text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+    .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#111111}.fg{fill:#fafaf7}.stroke{stroke:#fafaf7}.card{fill:#1b1b1b}
+      .ink{fill:#ff6b1a}.mut{fill:#a8a8a8}.mstroke{stroke:#a8a8a8}
+      .tag{fill:#fafaf7}.tagtext{fill:#111111}
+    }
+  </style>
+  <rect width="720" height="400" class="bg"/>
+  <rect x="20" y="20" width="300" height="140" class="card stroke" stroke-width="2"/>
+  <rect x="20" y="20" width="300" height="34" class="o"/>
+  <text x="34" y="43" font-size="14" font-weight="700" class="" fill="#111111">A：寫在 HTML 裡（SSR、SSG）</text>
+  <text x="34" y="78" font-size="13" class="fg">伺服器回應的原始碼裡</text>
+  <text x="34" y="100" font-size="13" class="fg mono">就有 &lt;script type="application/</text>
+  <text x="34" y="122" font-size="13" class="fg mono">ld+json"&gt;</text>
+  <rect x="20" y="200" width="300" height="140" class="card stroke" stroke-width="2"/>
+  <rect x="20" y="200" width="300" height="34" class="tag"/>
+  <text x="34" y="223" font-size="14" font-weight="700" class="tagtext">B：瀏覽器執行 JavaScript 後才插入</text>
+  <text x="34" y="258" font-size="13" class="fg">原始碼裡沒有 JSON-LD</text>
+  <text x="34" y="280" font-size="13" class="fg">要執行 JS 才會出現在 DOM</text>
+  <text x="34" y="302" font-size="13" class="mut">例：只在用戶端產生的元件</text>
+  <rect x="470" y="20" width="230" height="140" class="card stroke" stroke-width="2"/>
+  <rect x="470" y="20" width="230" height="34" class="tag"/>
+  <text x="484" y="43" font-size="14" font-weight="700" class="tagtext">Googlebot</text>
+  <text x="484" y="78" font-size="13" class="fg">會執行 JavaScript</text>
+  <text x="484" y="100" font-size="13" class="fg mono">A ✔　B ✔</text>
+  <text x="484" y="122" font-size="13" class="mut">官方說明支援動態插入</text>
+  <rect x="470" y="200" width="230" height="140" class="card stroke" stroke-width="2"/>
+  <rect x="470" y="200" width="230" height="34" class="tag"/>
+  <text x="484" y="223" font-size="14" font-weight="700" class="tagtext">多數 AI 爬蟲</text>
+  <text x="484" y="258" font-size="13" class="fg">不執行 JavaScript</text>
+  <text x="484" y="280" font-size="13" class="fg mono">A ✔　B ✘</text>
+  <text x="484" y="302" font-size="13" class="mut">GPTBot、ClaudeBot 等</text>
+  <line x1="320" y1="90" x2="466" y2="90" class="stroke" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="110" x2="466" y2="250" class="stroke" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="270" x2="466" y2="110" class="stroke" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="320" y1="290" x2="440" y2="290" class="stroke" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <text x="446" y="295" font-size="18" font-weight="700" class="ink">✘</text>
+  <text x="20" y="372" font-size="13" class="mut">實測（Chromium 關閉 JavaScript）：A 讀到 1 個 JSON-LD，B 讀到 0 個</text>
+</svg>
