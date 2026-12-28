@@ -23,6 +23,24 @@ faq:
 
 **這通常不是網站出錯**。這篇依 Google 官方文件，整理這個現象背後的機制，以及網站端能做什麼。（「小島咖啡」是本文虛構的例子。）
 
+## 一筆搜尋結果的完整結構
+
+Google 把搜尋結果裡最常見的這種結果稱為「文字結果」（text result），並在官方的〈Visual Elements gallery〉列出它的組成元素。
+
+![一筆文字結果的完整結構示意圖，以虛構網站「小島咖啡」的手機版結果為例，共標出七個元素：① 網站圖示（favicon）；② 網站名稱，整個網站一個；③ 顯示網址，網域加上路徑階層（breadcrumb），例如 islandcoffee.example › beans；④ 更多選項，三個點的按鈕，打開「關於這個結果」；⑤ 標題連結，每一頁一個，可以點擊，例如「手沖咖啡豆｜每週新鮮烘焙」；⑥ 摘要，可能帶有日期，例如「2026年12月20日 — 本週烘焙的衣索比亞、哥倫比亞單品豆……」；⑦ 子連結（sitelinks），例如「咖啡課程」「門市資訊」「關於我們」，搜尋網站名時常見。下方說明：①～③ 合稱出處（attribution），告訴你這筆結果來自哪個網站；⑤ 標題連結和 ⑥ 摘要才是這一頁的內容；⑦ 子連結不一定出現。實際版面依裝置與搜尋字詞而不同。](../../assets/articles/google-mobile-title-link/result-anatomy.svg)
+
+| 元素 | 從哪裡來 | 網站端怎麼影響 |
+| --- | --- | --- |
+| ① 網站圖示 | 網站的 favicon | `<link rel="icon">`，官方建議至少 48px |
+| ② 網站名稱 | 網站名稱系統，整個網站一個 | 首頁的 WebSite 結構化資料 |
+| ③ 顯示網址 | 網域加上頁面在網站裡的位置 | BreadcrumbList 結構化資料 |
+| ④ 更多選項 | Google 提供 | 無 |
+| ⑤ 標題連結 | 標題連結系統，每一頁一個 | `<title>`、主要標題 |
+| ⑥ 摘要 | 主要取自頁面內容，也可能用 meta description | `<meta name="description">`、頁面內容 |
+| ⑦ 子連結 | Google 自動判斷 | 無法指定，清楚的網站結構有幫助 |
+
+官方也提醒，同一筆結果會因為裝置、搜尋字詞等因素而顯示得不一樣。這篇要談的是其中的 ② 和 ⑤。
+
 ## 先分清楚：一筆結果有兩個名字
 
 ![搜尋結果示意圖。電腦版：上方是圓形網站圖示、網站名稱「小島咖啡」和網址 https://islandcoffee.example，下方標題連結是「小島咖啡｜手沖咖啡豆、自家烘焙與咖啡課程」。手機版：上方同樣是網站圖示、網站名稱與網址，下方標題連結只剩「手沖咖啡豆、自家烘焙與咖啡課程」，分成兩行。右側標註：① 網站名稱，整個網站只有一個，和標題連結是兩套系統；② 標題連結，每一頁一個，由 Google 自動產生，「小島咖啡｜」和上方重複，可能被省略。下方說明原始碼是 title 小島咖啡｜手沖咖啡豆、自家烘焙與咖啡課程，手機版還可能只顯示「小島咖啡」，或因螢幕寬度截斷；這是虛構網站的示意圖，不是實際搜尋結果截圖。](../../assets/articles/google-mobile-title-link/serp-anatomy.svg)
@@ -160,7 +178,7 @@ Google 明確說明無法替個別網站手動修改標題連結，所以能做�
 
 ## 這次查證了什麼
 
-- 讀了 Google Search Central 的〈影響搜尋結果中的標題連結〉、〈向 Google 搜尋提供網站名稱〉，以及網站名稱推出和更新的三篇官方部落格文章。
+- 讀了 Google Search Central 的〈Visual Elements gallery〉、〈影響搜尋結果中的標題連結〉、〈向 Google 搜尋提供網站名稱〉，以及網站名稱推出和更新的三篇官方部落格文章。
 - 第三方資料只用來說明「兩種裝置確實可能不同」，並在文中標明來源與年份。
 
 沒有做的：
@@ -172,4 +190,4 @@ Google 明確說明無法替個別網站手動修改標題連結，所以能做�
 
 搜尋結果每一筆有兩個名字：**上方的網站名稱是整個網站一個，下方的標題連結是每一頁一個，都由 Google 自動產生**。手機版搜尋網站名時標題少一段，最常見的原因是和上方的網站名稱重複而被省略，或是被螢幕寬度截斷。這無法手動指定，能做的是用 WebSite 結構化資料講清楚網站名稱，並讓 title、主要標題、`og:site_name` 一致。
 
-參考資料：[Google Search Central：影響搜尋結果中的標題連結](https://developers.google.com/search/docs/appearance/title-link)、[Google Search Central：向 Google 搜尋提供網站名稱](https://developers.google.com/search/docs/appearance/site-names)、[Introducing site names on Google Search（2022）](https://developers.google.com/search/blog/2022/10/introducing-site-names-on-search)、[An update on site names（2023）](https://developers.google.com/search/blog/2023/07/sitenames)、[Site names now available for all languages（2023）](https://developers.google.com/search/blog/2023/09/site-names-global-rollout)、[Search Engine Journal：Google Replaces Title Tags With Site Names For Homepage Results](https://www.searchenginejournal.com/google-site-names/467892/)、[Wix：Why Google Rewrites So Many Title Tags](https://www.wix.com/seo/learn/resource/google-title-tag-rewrites)。延伸閱讀：[弱掃報告「偵測到 Google Sitemap」要修什麼？](/any/articles/sitemap-robots-disallow-noindex/)。
+參考資料：[Google Search Central：Visual Elements gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery)、[Google Search Central：影響搜尋結果中的標題連結](https://developers.google.com/search/docs/appearance/title-link)、[Google Search Central：向 Google 搜尋提供網站名稱](https://developers.google.com/search/docs/appearance/site-names)、[Introducing site names on Google Search（2022）](https://developers.google.com/search/blog/2022/10/introducing-site-names-on-search)、[An update on site names（2023）](https://developers.google.com/search/blog/2023/07/sitenames)、[Site names now available for all languages（2023）](https://developers.google.com/search/blog/2023/09/site-names-global-rollout)、[Search Engine Journal：Google Replaces Title Tags With Site Names For Homepage Results](https://www.searchenginejournal.com/google-site-names/467892/)、[Wix：Why Google Rewrites So Many Title Tags](https://www.wix.com/seo/learn/resource/google-title-tag-rewrites)。延伸閱讀：[弱掃報告「偵測到 Google Sitemap」要修什麼？](/any/articles/sitemap-robots-disallow-noindex/)。

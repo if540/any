@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="t">
+  <title id="t">Google 搜尋結果中一筆文字結果的完整結構：網站圖示、網站名稱、顯示網址、更多選項、標題連結、摘要、子連結</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fg"/></marker></defs>
+  <style>
+    .bg{fill:#fafaf7}.fg{fill:#111111}.stroke{stroke:#111111}.card{fill:#ffffff}
+    .ink{fill:#b8430a}.mut{fill:#5e5e5e}.mstroke{stroke:#5e5e5e}
+    .o{fill:#ff6b1a}.ostroke{stroke:#ff6b1a}.tag{fill:#111111}.tagtext{fill:#fafaf7}
+    text{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+    .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+    @media (prefers-color-scheme: dark){
+      .bg{fill:#111111}.fg{fill:#fafaf7}.stroke{stroke:#fafaf7}.card{fill:#1b1b1b}
+      .ink{fill:#ff6b1a}.mut{fill:#a8a8a8}.mstroke{stroke:#a8a8a8}
+      .tag{fill:#fafaf7}.tagtext{fill:#111111}
+    }
+  </style>
+  <rect width="720" height="440" class="bg"/>
+  <text x="20" y="32" font-size="15" font-weight="700" class="fg">一筆文字結果（手機版示意）</text>
+  <rect x="20" y="48" width="380" height="300" class="card stroke" stroke-width="2"/>
+  <circle cx="50" cy="82" r="14" class="o"/>
+  <text x="74" y="78" font-size="14" font-weight="700" class="fg">小島咖啡</text>
+  <text x="74" y="96" font-size="12" class="mut mono">islandcoffee.example › beans</text>
+  <circle cx="380" cy="74" r="2" class="fg"/>
+  <circle cx="380" cy="81" r="2" class="fg"/>
+  <circle cx="380" cy="88" r="2" class="fg"/>
+  <text x="36" y="136" font-size="19" class="ink">手沖咖啡豆｜每週新鮮烘焙</text>
+  <text x="36" y="170" font-size="13" class="mut">2026年12月20日 — 本週烘焙的衣索比亞、</text>
+  <text x="36" y="191" font-size="13" class="mut">哥倫比亞單品豆，附沖煮建議與風味說明，</text>
+  <text x="36" y="212" font-size="13" class="mut">滿千免運……</text>
+  <rect x="36" y="248" width="106" height="34" rx="17" class="card stroke" stroke-width="1.5"/>
+  <text x="89" y="270" font-size="13" text-anchor="middle" class="ink">咖啡課程</text>
+  <rect x="154" y="248" width="106" height="34" rx="17" class="card stroke" stroke-width="1.5"/>
+  <text x="207" y="270" font-size="13" text-anchor="middle" class="ink">門市資訊</text>
+  <rect x="272" y="248" width="106" height="34" rx="17" class="card stroke" stroke-width="1.5"/>
+  <text x="325" y="270" font-size="13" text-anchor="middle" class="ink">關於我們</text>
+  <text x="36" y="320" font-size="12" class="mut">示意：虛構網站，實際版面依裝置與搜尋字詞而不同</text>
+  <circle cx="50" cy="108" r="10" class="tag"/>
+  <text x="50" y="112.5" font-size="12" font-weight="700" text-anchor="middle" class="tagtext">1</text>
+  <circle cx="150" cy="73" r="10" class="tag"/>
+  <text x="150" y="77.5" font-size="12" font-weight="700" text-anchor="middle" class="tagtext">2</text>
+  <circle cx="292" cy="92" r="10" class="tag"/>
+  <text x="292" y="96.5" font-size="12" font-weight="700" text-anchor="middle" class="tagtext">3</text>
+  <circle cx="380" cy="105" r="10" class="tag"/>
+  <text x="380" y="109.5" font-size="12" font-weight="700" text-anchor="middle" class="tagtext">4</text>
+  <circle cx="282" cy="129" r="10" class="tag"/>
+  <text x="282" y="133.5" font-size="12" font-weight="700" text-anchor="middle" class="tagtext">5</text>
+  <circle cx="148" cy="212" r="10" class="tag"/>
+  <text x="148" y="216.5" font-size="12" font-weight="700" text-anchor="middle" class="tagtext">6</text>
+  <circle cx="386" cy="234" r="10" class="tag"/>
+  <text x="386" y="238.5" font-size="12" font-weight="700" text-anchor="middle" class="tagtext">7</text>
+  <text x="428" y="70" font-size="14" font-weight="700" class="fg">① 網站圖示</text>
+  <text x="428" y="88" font-size="12" class="mut">favicon</text>
+  <text x="428" y="110" font-size="14" font-weight="700" class="fg">② 網站名稱</text>
+  <text x="428" y="128" font-size="12" class="mut">整個網站一個</text>
+  <text x="428" y="150" font-size="14" font-weight="700" class="fg">③ 顯示網址</text>
+  <text x="428" y="168" font-size="12" class="mut">網域 › 路徑階層（breadcrumb）</text>
+  <text x="428" y="190" font-size="14" font-weight="700" class="fg">④ 更多選項 ⋮</text>
+  <text x="428" y="208" font-size="12" class="mut">「關於這個結果」</text>
+  <text x="428" y="230" font-size="14" font-weight="700" class="fg">⑤ 標題連結</text>
+  <text x="428" y="248" font-size="12" class="mut">每一頁一個，可點擊</text>
+  <text x="428" y="270" font-size="14" font-weight="700" class="fg">⑥ 摘要</text>
+  <text x="428" y="288" font-size="12" class="mut">可能帶日期</text>
+  <text x="428" y="310" font-size="14" font-weight="700" class="fg">⑦ 子連結</text>
+  <text x="428" y="328" font-size="12" class="mut">sitelinks，搜尋網站名時常見</text>
+  <rect x="20" y="364" width="680" height="62" class="card stroke" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="40" y="390" font-size="14" class="fg"><tspan font-weight="700">①～③ 合稱「出處」（attribution）</tspan>：告訴你這筆結果來自哪個網站</text>
+  <text x="40" y="412" font-size="13" class="mut">⑤ 標題連結和 ⑥ 摘要才是「這一頁」的內容；⑦ 子連結不一定出現</text>
+</svg>
